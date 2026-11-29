@@ -64,6 +64,8 @@ GYAZO_AFTER=$(count_gyazo_references)
 [[ -f docs/tiddlyjam/index.html ]] || fail 'docs/tiddlyjam/index.html was not generated'
 [[ -d docs/assets ]] || fail 'docs/assets was not generated'
 [[ -d docs/tiddlyjam/assets ]] || fail 'docs/tiddlyjam/assets was not generated'
+[[ -f docs/wrangler.jsonc ]] || fail 'docs/wrangler.jsonc was not generated'
+[[ -f docs/tiddlyjam/404.html ]] || fail 'docs/tiddlyjam/404.html was not generated'
 [[ ! -e docs/images ]] || fail 'legacy docs/images was generated'
 [[ ! -e docs/tiddlyjam/images ]] || fail 'legacy docs/tiddlyjam/images was generated'
 

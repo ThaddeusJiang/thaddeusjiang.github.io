@@ -52,6 +52,8 @@ npx --yes "tiddlywiki@$TIDDLYWIKI_VERSION" "$WIKI_COPY" \
 
 mkdir -p "$STAGED_DOCS/tiddlyjam/assets"
 cp -a "$STAGED_DOCS/assets/." "$STAGED_DOCS/tiddlyjam/assets/"
+# Cloudflare Workers Builds deploys docs/tiddlyjam from the gh-pages branch root.
+cp "$REPO_ROOT/cloudflare/wrangler.jsonc" "$STAGED_DOCS/wrangler.jsonc"
 
 if [[ -d "$REPO_ROOT/docs" ]]; then
   mv "$REPO_ROOT/docs" "$PREVIOUS_DOCS"
