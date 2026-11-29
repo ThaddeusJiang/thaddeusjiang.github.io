@@ -1,0 +1,15 @@
+// Cloudflare Workers Static Assets config for thaddeusjiang.com.
+// ./build copies this file to docs/wrangler.jsonc, so it lands at the root of
+// the gh-pages branch, where Cloudflare Workers Builds runs `npx wrangler deploy`.
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "thaddeusjiang-com",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "routes": [{ "pattern": "thaddeusjiang.com", "custom_domain": true }],
+  "assets": {
+    // Only the static TiddlyJam blog is deployed; docs/index.html (TiddlyWiki) is not.
+    "directory": "./tiddlyjam",
+    "not_found_handling": "404-page"
+  }
+}
